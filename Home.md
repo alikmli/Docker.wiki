@@ -6,7 +6,7 @@ The main difference between a virtual machine (VM) and a container is that a con
 
 Docker is easy to deploy and allows you to get the same environment for a project through image files. You can run your app without engaging the environment and versioning of dependencies.
 
-![](https://github.com/alikmli/Docker/blob/main/wiki_images/container-vms.webp
+![](https://github.com/alikmli/Docker/blob/main/wiki_images/container-vms.webp)
 
 ## What is a container? ##
 
