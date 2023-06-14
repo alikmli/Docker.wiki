@@ -39,4 +39,8 @@ A Docker image is like a snapshot in other types of VM environments. It is a rec
 
 Containers need a runnable image to exist. Containers are dependent on images because they are used to construct runtime environments and are needed to run an application.
 
+People who own software can containerize their apps and share them on Docker Hub. To access these images, you can visit Docker Hub.
 
+## Setting up Environment and using Docker ##
+
+for start you can install docker using docker website instructions.
