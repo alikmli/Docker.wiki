@@ -51,7 +51,7 @@ As we have mentioned so far:
 * Components are in an isolated environment that uses a single kernel.
 * The main responsibility of Docker is to manage its containers.
 
-images are accesseable throw Docker registry. A Docker registry is a system for storing and distributing Docker images with specific names.
+images are accessible throw the Docker registry. A Docker registry is a system for storing and distributing Docker images with specific names.
 
 You can get an image using the following command:
 
@@ -59,7 +59,6 @@ You can get an image using the following command:
 docker pull hello-world
 ```
 You can run an image using the "run" command. If you do not have the image, it will be downloaded automatically:
-
 ```docker
 docker run hello-world
 ```
@@ -67,6 +66,12 @@ To see all images, you can use the following command:
 
 ```docker
 docker images
+```
+
+To get a list of your containers, you can use the following command:
+
+```docker
+docker container ls -a
 ```
 
 Now you can see all containers that are running by using the following command:
@@ -85,6 +90,30 @@ You can run a command in interactive mode using the following command:
 
 ```docker
 docker run -it busybox 
+```
+
+useful options for run command:
+
+* -t, --tty :   Allocate a pseudo-TTY
+*   -i, --interactive:   Keep STDIN open even if not attached
+*    --rm:   Automatically remove the container when it exits
+
+```docker
+sudo docker run --rm -it busybox
+```
+Note that containers are isolated, and each of them is separate from another. If you save a file in a container, it will be removed when you exit from it.
+
+You can run a command in a running container using the following command:
+
+```docker
+sudo docker exec eca430601cf1  touch sample.txt
+```
+Note that in the above command, the container must be running.
+
+To stop a container, you can use the following command:
+
+```docker
+docker container stop <container-id>
 ```
 
 Note that every container you run will exist on your PC, and you must delete them when you're finished using them.
@@ -106,15 +135,3 @@ Also, you can  delete images using :
 ```bash
 sudo docker rmi hello-world
 ```
-
-useful options for run command:
-
-* -t, --tty :   Allocate a pseudo-TTY
-* -i, --interactive:   Keep STDIN open even if not attached
-* --rm :   Automatically remove the container when it exits
-
-```docker
-sudo docker run --rm -it busybox
-```
-
-
