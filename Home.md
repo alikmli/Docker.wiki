@@ -43,4 +43,78 @@ People who own software can containerize their apps and share them on Docker Hub
 
 ## Setting up Environment and using Docker ##
 
-for start you can install docker using docker website instructions.
+As we have mentioned so far:
+
+* Compatibility of your software (version and libraries) with your operating system or environment is an issue, so we need a way to handle these compatibilities, and that is where Docker comes in.
+* With Docker, we can run our components in an isolated environment called a container, so every component has its dependencies inside its container.
+* To make components easily runnable for other developers, you need to set up Docker config.
+* Components are in an isolated environment that uses a single kernel.
+* The main responsibility of Docker is to manage its containers.
+
+images are accesseable throw Docker registry. A Docker registry is a system for storing and distributing Docker images with specific names.
+
+You can get an image using the following command:
+
+```docker
+docker pull hello-world
+```
+You can run an image using the "run" command. If you do not have the image, it will be downloaded automatically:
+
+```docker
+docker run hello-world
+```
+To see all images, you can use the following command:
+
+```docker
+docker images
+```
+
+Now you can see all containers that are running by using the following command:
+
+```docker
+docker ps -a //all
+```
+
+You can run a command from an image using the following command:
+
+```docker
+sudo docker run busybox echo "from busyox ..."
+```
+
+You can run a command in interactive mode using the following command:
+
+```docker
+docker run -it busybox 
+```
+
+Note that every container you run will exist on your PC, and you must delete them when you're finished using them.
+
+You can  delete a container using :
+
+```docker
+sudo docker rm 9ed1ff50aa2e
+```
+
+You can  delete all of your containers with an exit status code using:
+
+```bash
+sudo docker container prune
+```
+
+Also, you can  delete images using :
+
+```bash
+sudo docker rmi hello-world
+```
+
+useful options for run command:
+
+* -t, --tty :   Allocate a pseudo-TTY
+* -i, --interactive:   Keep STDIN open even if not attached
+* --rm :   Automatically remove the container when it exits
+
+```docker
+sudo docker run --rm -it busybox
+```
+
+
