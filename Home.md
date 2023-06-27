@@ -8,6 +8,20 @@ Docker is easy to deploy and allows you to get the same environment for a projec
 
 ![](https://github.com/alikmli/Docker/blob/main/wiki_images/container-vms.webp)
 
+## Docker Architecture ##
+
+Docker leverages client/server architecture to manage containerized applications. At the heart of this architecture is the Docker daemon, which takes requests from the client and processes them to build, run, and distribute containers. The client and server can operate on the same machine or communicate through RESTful API, enabling developers to manage containers efficiently. so we have:
+
+![](https://github.com/alikmli/Docker/blob/main/wiki_images/docker_arch.png)
+
+Docker daemon provides all the functionality needed to:
+
+* Pull and push images from an image registry
+* Make copies of images in local container storage(GraphDB) and add layers to those containers
+* Commit containers and remove local container images from the host repository
+* Ask the kernel to run a container with the right namespace and cgroup, etc.
+
+
 ## What is a container? ##
 
 Simply put, a container is a sandboxed process on your machine that is isolated from all other processes on the host machine. 
