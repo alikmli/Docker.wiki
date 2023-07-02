@@ -149,3 +149,87 @@ Also, you can  delete images using :
 ```bash
 sudo docker rmi hello-world
 ```
+
+###  Docker File ###
+
+A Docker image contains metadata that allows it to be run as a container. To create a Docker image, we first write a Dockerfile which consists of a series of instructions. We then build the Dockerfile, and the instructions are executed line by line. After the build process is complete, we have our Docker image, which can then be registered in a Docker registry or hub.
+
+* FROM: a base image that will be used for the Docker image being built. It is the first instruction in a Dockerfile and is mandatory.
+* COPY or ADD: Copies files and directories from the host into the Docker image.
+* ENV: Sets environment variables in the image.
+* EXPOSE: Informs Docker that the container will listen on the specified network ports at runtime.
+* CMD or ENTRYPOINT: Specifies the command to run when the container starts up.
+* RUN: Executes commands in a new layer on top of the current image and creates a new layer with the results.
+* LABEL: Adds metadata to the image.
+
+Each instruction in the Dockerfile creates a new layer in the final image, which allows Docker to cache the layers that have already been built and reuse them if possible. This can make the build process faster and more efficient. (it will increase the ci/cd process)
+
+Consider bellow DockerFile : 
+
+```docker
+# syntax=docker/dockerfile:1
+FROM ubuntu:18.04
+LABEL org.opencontainers.image.authors="org@example.com"
+COPY . /app
+RUN make /app
+RUN rm -r $HOME/.cache
+CMD python /app/app.py
+```
+
+This Dockerfile contains four commands. Commands that modify the filesystem create a layer. The FROM statement starts out by creating a layer from the ubuntu:18.04 image. The LABEL command only modifies the image’s metadata and does not produce a new layer. The COPY command adds some files from your Docker client’s current directory. The first RUN command builds your application using the make command and writes the result to a new layer. The second RUN command removes a cache directory and writes the result to a new layer. Finally, the CMD instruction specifies what command to run within the container, which only modifies the image’s metadata, and does not produce an image layer.
+
+The layers are stacked on top of each other. When you create a new container, you add a new writable layer on top of the underlying layers. This layer is often called the “container layer”. All changes made to the running container, such as writing new files, modifying existing files, and deleting files, are written to this thin writable container layer. The diagram below shows a container based on an ubuntu:15.04 image.
+
+
+![](https://github.com/alikmli/Docker/blob/main/wiki_images/container-layers.jpg)
+
+
+So in total The major difference between a container and an image is the top writable layer. All writes to the container that adds new or modified existing data are stored in this writable layer. When the container is deleted, the writable layer is also deleted. The underlying image remains unchanged. Because each container has its own writable container layer, and all changes are stored in this container layer, multiple containers can share access to the same underlying image and yet have their own data state. The diagram below shows multiple containers sharing the same Ubuntu 15.04 image.
+
+![](https://github.com/alikmli/Docker/blob/main/wiki_images/sharing-layers.jpg)
+
+
+***Creating A Dockerfile***
+
+let's assume we have a simple App as below:
+
+```py
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello World, From Container!!'
+ 
+if __name__ == '__main__':
+    app.run(debug=True,host='0.0.0.0')
+
+```
+
+After that for creating a docker image we need a docker file. our docker file can be someThing like this:
+
+```docker
+FROM python:3.9.17-alpine3.17 
+RUN pip3 install flask
+CMD [ "python3","/app01.py"]
+COPY app01.py /app01.py
+```
+
+then we can make an image using the command bellow :
+
+```docker
+docker build -t flask-app .
+```
+and in the final stage, we can run this app using:
+
+```docker
+docker run  -p 5001:5000 flask-app
+```
+now u can log in to hub using:
+
+```docker
+sudo docker login
+docker tag image-name username/app-name(image-name)
+docker push username/app-name(image-name) -- tag name
+```
