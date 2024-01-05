@@ -9,7 +9,7 @@ Docker networking is based on an open-source pluggable architecture called the C
 
 At the highest level, Docker networking comprises three major components:
 
-* ****The Container Network Model (CNM) :****Docker CNM is the design speciﬁcation. It outlines the fundamental building blocks of a Docker network.
+* ****The Container Network Model (CNM):****Docker CNM is the design speciﬁcation. It outlines the fundamental building blocks of a Docker network.
 * ****libnetwork:**** libnetwork is a real-world implementation of the CNM, and is used by Docker. It’s written in Go and implements the core components outlined in the CNM.
 * ****Drivers:**** Drivers extend the model by implementing speciﬁc network topologies such as VXLAN overlay networks.
 
