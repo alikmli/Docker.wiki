@@ -156,6 +156,8 @@ for example, we can access MySQL using port mapping and our initial data using:
 ```docker
 docker run -d --env="MYSQL_ROOT_PASSWORD=password" --publish 6603:3306 \
 --volume="/home/star/sakila.sql:/docker-entrypoint-initdb.d/data.sql" mysql
+
+mysql -u root -p -h localhost -P 6603
 ```
 
 Note: Mapping ports like this works, but it’s clunky and doesn’t scale. For example, only a single container can bind to any port on the host. this means no other containers on that host will be able to bind to port 6603. this  is one of the reason’s that single-host bridge networks are only useful for local development and very small applications.
@@ -274,7 +276,7 @@ Let’s step through the process.
 * Step 1: The ping c2 command invokes the local DNS resolver to resolve the name “c2” to an IP address.
 All Docker containers have a local DNS resolver.
 * Step 2: If the local resolver doesn’t have an IP address for “c2” in its local cache, it initiates a recursive
-query to the Doer DNS server. e local resolver is pre-conﬁgured to know how to reach the Docker
+query to the Docker DNS server. the local resolver is pre-conﬁgured to know how to reach the Docker
 DNS server.
 * Step 3: the Docker DNS server holds name-to-IP mappings for all containers created with the --name or
 --net-alias ﬂags. this means it knows the IP address of container “c2”.
@@ -322,4 +324,26 @@ docker exec bridge-01 ping 172.17.0.3
 
 Note: All containers on any docker (bridge) network, are accessible from the host on the network layer.
 
+### Container networks ###
+
+In addition to user-defined networks, you can attach a container to another container's networking  directly.
+
+![](https://github.com/alikmli/Docker/blob/main/wiki_images/nc.png)
+
+
+The container being joined does not have an IP of it’s own. It joins the IP/network namespace of the main container and No extra veth interfaces are created on the host for the joining containe
+
+Fist we will run an mysql container then another container will join it's network.
+
+```docker
+docker run -it -d -e MYSQL_ROOT_PASSWORD=password --name mysql mysql
+docker run -d -it --name box-01  --network container:mysql  busybox
+```
+
+no let's try :
+
+```docker
+docker inspect box-01
+docker exec box-01 ping 8.8.8.8
+```
 
